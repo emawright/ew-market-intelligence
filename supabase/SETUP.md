@@ -1,6 +1,6 @@
 # ShaqFX Supabase setup
 
-This repository uses Supabase Auth and Postgres for member accounts, admin-only market publishing, and in-app announcements.
+This repository is currently configured for a single-owner private workspace. Client/member onboarding and public market publishing are disabled in the application. Supabase Auth and Postgres protect the owner's workspace.
 
 ## 1. Create the database tables and security policies
 
@@ -61,5 +61,5 @@ The journal data is stored in `public.private_journal` as a single per-user JSON
 
 - The Supabase project URL and `sb_publishable_...` key are designed for browser use. They do not grant administrator privileges.
 - Never put a Supabase secret key, legacy `service_role` key, database password, or SMTP password in this GitHub repository or browser code.
-- RLS policies in `schema.sql` are the security boundary. Hiding the admin interface is only a user-interface convenience. The private journal table has stricter policies: only the signed-in admin can access their own row.
+- RLS policies in `schema.sql` and `private-mode.sql` are the security boundary. All app tables are restricted to the owner administrator in private mode.
 - The notification centre currently broadcasts in-app announcements to authenticated members. It does not yet send email or browser push notifications.
