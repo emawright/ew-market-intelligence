@@ -11,7 +11,7 @@ This repository uses Supabase Auth and Postgres for member accounts, admin-only 
 5. Paste into the SQL Editor and click **Run**.
 6. Confirm the query completes without errors.
 
-The schema enables Row Level Security on every application table. New accounts are always created with the `member` role. The browser cannot change a profile role.
+The schema enables Row Level Security on every application table, including `private_journal`. New accounts are always created with the `member` role. The browser cannot change a profile role. Only the account explicitly promoted to `admin` can open or read/write the private journal.
 
 ## 2. Configure email authentication
 
@@ -42,9 +42,9 @@ where email = 'YOUR-EMAIL@example.com';
 
 7. Refresh the ShaqFX page or sign out and back in. The **Administrator publishing desk** should appear.
 
-Do not run the promotion query with another person's email. Do not put this query into website JavaScript.
+Do not run the promotion query with another person's email. Do not put this query into website JavaScript. The journal sign-in page has no registration option and rejects every account that is not the administrator.
 
-## 4. Test member permissions
+## 4. Lock down registration for a personal-only workspace\n\nAfter your own administrator account is confirmed, open **Authentication → Settings → User Signups** and disable **Allow new users to sign up** if you do not intend to have other members. Existing member accounts still cannot read the private journal because its RLS policies require both the matching `auth.uid()` and the `admin` role.\n\nThe journal data is stored in `public.private_journal` as a single per-user JSON document. The SQL policy is the security boundary; hiding the page or requiring a password alone is not sufficient.\n\n## 5. Test member permissions
 
 - Register a second account using a different email address.
 - It should see the member area, published market updates and announcements.
@@ -55,5 +55,5 @@ Do not run the promotion query with another person's email. Do not put this quer
 
 - The Supabase project URL and `sb_publishable_...` key are designed for browser use. They do not grant administrator privileges.
 - Never put a Supabase secret key, legacy `service_role` key, database password, or SMTP password in this GitHub repository or browser code.
-- RLS policies in `schema.sql` are the security boundary. Hiding the admin interface is only a user-interface convenience.
+- RLS policies in `schema.sql` are the security boundary. Hiding the admin interface is only a user-interface convenience. The private journal table has stricter policies: only the signed-in admin can access their own row.
 - The notification centre currently broadcasts in-app announcements to authenticated members. It does not yet send email or browser push notifications.
