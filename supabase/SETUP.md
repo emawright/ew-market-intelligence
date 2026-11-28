@@ -44,7 +44,13 @@ where email = 'YOUR-EMAIL@example.com';
 
 Do not run the promotion query with another person's email. Do not put this query into website JavaScript. The journal sign-in page has no registration option and rejects every account that is not the administrator.
 
-## 4. Lock down registration for a personal-only workspace\n\nAfter your own administrator account is confirmed, open **Authentication → Settings → User Signups** and disable **Allow new users to sign up** if you do not intend to have other members. Existing member accounts still cannot read the private journal because its RLS policies require both the matching `auth.uid()` and the `admin` role.\n\nThe journal data is stored in `public.private_journal` as a single per-user JSON document. The SQL policy is the security boundary; hiding the page or requiring a password alone is not sufficient.\n\n## 5. Test member permissions
+## 4. Lock down registration for a personal-only workspace
+
+After your own administrator account is confirmed, open **Authentication → Settings → User Signups** and disable **Allow new users to sign up** if you do not intend to have other members. Existing member accounts still cannot read the private journal because its RLS policies require both the matching `auth.uid()` and the `admin` role.
+
+The journal data is stored in `public.private_journal` as a single per-user JSON document. The SQL policy is the security boundary; hiding the page or requiring a password alone is not sufficient.
+
+## 5. Test member permissions
 
 - Register a second account using a different email address.
 - It should see the member area, published market updates and announcements.
