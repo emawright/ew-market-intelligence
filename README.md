@@ -11,10 +11,10 @@ EWMI is a manual trading analysis workspace for EURUSD, GBPUSD and XAUUSD.
 
 ## Current implementation
 - [Dashboard](index.html): Overview, Analysis, Sessions, TradingView, Trade Journal, Connections, Google + News, Reports and Settings.
-- [ShaqFX Trading Journal](journal.html): separate Deriv and Exness real accounts, FundedNext and Funding Pips challenge/funded accounts, combined analytics, pair performance, trade history and payout tracking.
+- [ShaqFX Trading Journal](journal.html): administrator-only sign-in, Supabase-backed private storage, separate Deriv and Exness real accounts, FundedNext and Funding Pips challenge/funded accounts, combined analytics, pair performance, trade history and payout tracking.
 - [Architecture](ARCHITECTURE.md)
 - [Pine Script daily bias and session monitor](tradingview/EWMI_Daily_Bias_Sessions.pine)
-- [Private backend setup](backend/README.md)
+- [Supabase setup and private journal access](supabase/SETUP.md)\n- [Private backend setup](backend/README.md)
 
 ## TradingView
 The Pine indicator uses daily EMA 20, EMA 50 and ADX to label BULLISH, BEARISH, CONSOLIDATION or MIXED. It monitors 08:00 London and 08:00 New York local session opens. The alert is emitted at the first chart bar's close, not at the exact second of the session open.
