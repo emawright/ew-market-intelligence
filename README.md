@@ -11,6 +11,7 @@ EWMI is a manual trading analysis workspace for EURUSD, GBPUSD and XAUUSD.
 
 ## Current implementation
 - [Dashboard](index.html): Overview, Analysis, Sessions, TradingView, Trade Journal, Connections, Google + News, Reports and Settings.
+- [ShaqFX Trading Journal](journal.html): separate Deriv and Exness real accounts, FundedNext and Funding Pips challenge/funded accounts, combined analytics, pair performance, trade history and payout tracking.
 - [Architecture](ARCHITECTURE.md)
 - [Pine Script daily bias and session monitor](tradingview/EWMI_Daily_Bias_Sessions.pine)
 - [Private backend setup](backend/README.md)
